@@ -1,0 +1,17 @@
+# secrets
+.env
+.env.*
+*.key
+# build output and renders
+out/
+out_*/
+*.blend
+*.blend1
+*.mp4
+*.zip
+stills/
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
