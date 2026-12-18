@@ -5,7 +5,7 @@ loudness normalised to the platform target).
 Usage:
   python finish.py FRAMES_DIR OUT.mp4 --vo vo.mp3 --timing vo_timing.json [--mix mix.json] [--sheet]
          [--grade cinematic|natural|punchy|none] [--grain 0-12] [--letterbox 2.39]
-         [--cap-style pop|clean] [--no-captions] [--lufs -14] [--no-duck]
+         [--cap-style pop|clean] [--no-captions] [--lufs -14] [--no-duck] [--scale 1080x1920]
 
 mix.json (all optional):
   {"music":    [{"file": "music_a.mp3", "start": 0, "end": 29, "volume": 0.22, "from": 0, "fade_in": 1.2, "fade_out": 1.6},
@@ -19,7 +19,8 @@ bed under every scene is what stops a 3D world from sounding empty. Paths are re
 
 Grades: cinematic = teal shadows / warm highlights, gentle contrast, vignette, fine film grain (default);
 natural = light vignette and grain only; punchy = saturated cartoon look, no grain; none = untouched.
---letterbox 2.39 adds cinema bars (landscape only). --lufs: -14 YouTube/Spotify/TikTok (default), -16 podcasts.
+--scale WxH upscales the frames first (e.g. a 540x960 preview render to 1080x1920) so captions and grain are drawn
+at full resolution. --letterbox 2.39 adds cinema bars (landscape only). --lufs: -14 YouTube/Spotify/TikTok (default), -16 podcasts.
 Needs ffmpeg on PATH. --sheet also writes OUT_sheet.jpg (one frame per second) for a quick review.
 """
 import argparse, json, os, re, subprocess, sys
@@ -50,6 +51,7 @@ def main():
     ap.add_argument("--cap-style", default="pop", choices=["pop", "clean"])
     ap.add_argument("--lufs", type=float, default=-14.0); ap.add_argument("--no-duck", action="store_true")
     ap.add_argument("--crf", type=int, default=16)
+    ap.add_argument("--scale", default="", help="upscale frames to WxH before grading and captions")
     ap.add_argument("--no-captions", action="store_true"); ap.add_argument("--sheet", action="store_true")
     a = ap.parse_args()
     frames = sorted(f for f in os.listdir(a.frames) if f.startswith("f_") and f.endswith((".jpg", ".png")))
@@ -61,12 +63,16 @@ def main():
     probe = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0",
                             os.path.join(a.frames, frames[0])], capture_output=True, text=True).stdout.strip().split(",")
     w, h = int(probe[0]), int(probe[1])
+    pre = []
+    if a.scale:
+        w, h = (int(x) for x in a.scale.lower().split("x"))
+        pre = [f"scale={w}:{h}:flags=lanczos"]
     out = os.path.abspath(a.out)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     tmp_v, tmp_a = out + ".video.mp4", out + ".mix.wav"
 
     # ---------------------------------------------------------------- picture
-    vf = list(GRADES[a.grade])
+    vf = pre + list(GRADES[a.grade])
     grain = GRAIN[a.grade] if a.grain is None else a.grain
     if grain > 0:
         vf.append(f"noise=c0s={grain:g}:c0f=t+u")          # luma-only temporal grain: filmic, hides banding

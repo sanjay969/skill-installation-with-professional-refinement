@@ -1,0 +1,138 @@
+{
+ "music": [
+  {
+   "file": "audio/pad_minor.wav",
+   "start": 0,
+   "end": 34.55,
+   "volume": 0.3,
+   "fade_out": 2.5
+  },
+  {
+   "file": "audio/pad_major.wav",
+   "start": 36.45,
+   "end": 46.33,
+   "volume": 0.32,
+   "fade_in": 0.6,
+   "fade_out": 2.5
+  }
+ ],
+ "ambience": [
+  {
+   "file": "audio/crickets.wav",
+   "start": 0,
+   "end": 26.32,
+   "volume": 0.08,
+   "fade_out": 2.0
+  },
+  {
+   "file": "audio/wind.wav",
+   "start": 0,
+   "end": 27.14,
+   "volume": 0.07
+  },
+  {
+   "file": "audio/wind.wav",
+   "start": 26.64,
+   "end": 46.33,
+   "volume": 0.16,
+   "from": 10
+  }
+ ],
+ "sfx": [
+  {
+   "file": "audio/whoosh.wav",
+   "t": 5.23,
+   "volume": 0.5
+  },
+  {
+   "file": "audio/pop.wav",
+   "t": 5.32,
+   "volume": 0.35
+  },
+  {
+   "file": "audio/whoosh.wav",
+   "t": 9.5,
+   "volume": 0.5
+  },
+  {
+   "file": "audio/pop.wav",
+   "t": 9.59,
+   "volume": 0.35
+  },
+  {
+   "file": "audio/whoosh.wav",
+   "t": 9.85,
+   "volume": 0.5
+  },
+  {
+   "file": "audio/pop.wav",
+   "t": 9.94,
+   "volume": 0.35
+  },
+  {
+   "file": "audio/whoosh.wav",
+   "t": 10.2,
+   "volume": 0.5
+  },
+  {
+   "file": "audio/pop.wav",
+   "t": 10.29,
+   "volume": 0.35
+  },
+  {
+   "file": "audio/whoosh.wav",
+   "t": 10.55,
+   "volume": 0.5
+  },
+  {
+   "file": "audio/pop.wav",
+   "t": 10.64,
+   "volume": 0.35
+  },
+  {
+   "file": "audio/fizzle.wav",
+   "t": 24.57,
+   "volume": 0.35
+  },
+  {
+   "file": "audio/fizzle.wav",
+   "t": 24.99,
+   "volume": 0.35
+  },
+  {
+   "file": "audio/fizzle.wav",
+   "t": 25.41,
+   "volume": 0.35
+  },
+  {
+   "file": "audio/fizzle.wav",
+   "t": 25.83,
+   "volume": 0.35
+  },
+  {
+   "file": "audio/fizzle.wav",
+   "t": 26.25,
+   "volume": 0.35
+  },
+  {
+   "file": "audio/riser.wav",
+   "t": 33.5,
+   "volume": 0.5
+  },
+  {
+   "file": "audio/whoosh.wav",
+   "t": 36.38,
+   "volume": 0.9
+  },
+  {
+   "file": "audio/boom.wav",
+   "t": 36.47,
+   "volume": 0.8
+  },
+  {
+   "file": "audio/pop.wav",
+   "t": 36.47,
+   "volume": 0.5
+  }
+ ]
+}
